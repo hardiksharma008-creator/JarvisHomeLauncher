@@ -1,19 +1,15 @@
-# JARVIS Home Launcher (Android 10, ARMv7)
+# JARVIS V4
+Advanced Android home launcher starter for Android 10 / armeabi-v7a.
 
-This project builds a real Android launcher APK. After installing, press Home and select **JARVIS Home** / **Always** to use it as your home screen.
+## Build
+GitHub Actions workflow can build the debug APK. The app is a HOME launcher and also appears in the app list.
 
-Features:
-- Futuristic blue/cyan HUD home screen
-- Live clock/date
-- App drawer listing launchable apps
-- Tap an app to open it
-- Search field filters installed apps
-- Android 10 minimum, armeabi-v7a only
+## Local AI
+Start the existing Termux llama.cpp server:
+```sh
+~/llama.cpp/build/bin/llama-server -m ~/models/qwen2.5-0.5b-instruct-q4_k_m.gguf --host 127.0.0.1 --port 8082 -c 512 -t 2 --no-webui
+```
+The app calls `http://127.0.0.1:8082/v1/chat/completions`.
 
-Build using GitHub Actions:
-1. Create a GitHub repository and upload all project files, including `.github`.
-2. Open Actions → **Build JARVIS Home Launcher** → Run workflow.
-3. Download `Jarvis-Home-APK` artifact after success; extract and install `app-debug.apk`.
-4. Press Home and choose JARVIS Home as default.
-
-Note: Android lets a launcher replace the home screen/app drawer. It cannot replace all system UI or lock-screen elements. This launcher is a home-screen app; local Qwen chat can be integrated into its next iteration.
+## Voice
+Uses Android SpeechRecognizer (Hindi input) and Android TextToSpeech (India English voice if installed). Exact deep male timbre depends on installed TTS engine/voice. Online AI is not configured yet; do not enter API keys into source code.
